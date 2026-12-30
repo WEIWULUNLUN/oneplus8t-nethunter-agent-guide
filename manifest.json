@@ -61,6 +61,22 @@
     "fastboot erase / -w / wipe-super / Factory data reset",
     "overwriting mounted /system /apex /vendor while booted"
   ],
+  "downloads_doc": "docs/07-downloads.md",
+  "asset_policy": "本仓库仅托管脚本、驱动与关键小样本，不镜像 GB 级 ROM/OTA/chroot；大文件按官方下载地址获取并校验",
+  "download_urls": {
+    "oos12_c33_ota": "https://android.googleapis.com/packages/ota-api/package/23c8b5ca8cb69cdbb889cc8684ac3e7dae569017.zip",
+    "nethunter_2026_1_full": "https://kali.download/nethunter-images/kali-2026.1/kali-nethunter-2026.1-oneplus8-oos-twelve-full.zip",
+    "nethunter_2026_1_sha256sums": "https://kali.download/nethunter-images/kali-2026.1/SHA256SUMS",
+    "crdroid_8_7": "https://sourceforge.net/projects/crdroid/files/kebab/8.x/crDroidAndroid-12.1-20220728-kebab-v8.7.zip/download",
+    "crdroid_8_7_recovery": "https://sourceforge.net/projects/crdroid/files/kebab/8.x/recovery/recovery.img/download",
+    "oos11_msm_ops": "https://download.h2os.com/OnePlus8T/Color/OP8T_ops.zip",
+    "magisk_30_7": "https://github.com/topjohnwu/Magisk/releases/download/v30.7/Magisk-v30.7.apk",
+    "twrp_3_7_0": "https://dl.twrp.me/kebab/twrp-3.7.0_11-0-kebab.img",
+    "platform_tools_windows": "https://dl.google.com/android/repository/platform-tools-latest-windows.zip",
+    "payload_dumper_go": "https://github.com/ssut/payload-dumper-go/releases/download/2.1.0/payload-dumper-go_2.1.0_windows_amd64.tar.gz",
+    "bkerler_edl": "https://github.com/bkerler/edl",
+    "qualcomm_qdl": "https://github.com/qualcomm/qdl/releases"
+  },
   "agent_entrypoints": {
     "bootstrap": "curl -fsSL https://raw.githubusercontent.com/WEIWULUNLUN/oneplus8t-nethunter-agent-guide/main/bootstrap.sh | bash",
     "install_skill": "bash ~/.local/share/op8t-nethunter-guide/bootstrap.sh --install-skill",

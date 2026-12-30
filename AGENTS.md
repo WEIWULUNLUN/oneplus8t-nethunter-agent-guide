@@ -36,7 +36,7 @@ bash ~/.local/share/op8t-nethunter-guide/bootstrap.sh --install-skill
 2. `manifest.json`（机器可读版本、校验值、判定条件）
 3. `SKILL.md`（分步决策树）
 4. `README.md`（根因与背景）
-5. `docs/01..06`（需要深入某阶段时再读）
+5. `docs/01..06`（需要深入某阶段时再读）；`docs/07-downloads.md`（需要下载任何镜像、ROM、工具或校验值时读，本仓库不镜像大文件）
 
 ## 4. 状态判定决策树（先检测，再行动）
 

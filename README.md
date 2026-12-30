@@ -85,7 +85,8 @@ docs/*.md        → 分阶段细节与排错
 │   ├── 03-crdroid87.md           # crDroid 8.7 分区刷写与首启
 │   ├── 04-magisk-nethunter.md    # Magisk 30.7 + NetHunter 内核 + chroot
 │   ├── 05-monitor-mode.md        # con_mode 原理与抓包实测
-│   └── 06-troubleshooting.md     # 全部踩坑根因与恢复方案
+│   ├── 06-troubleshooting.md     # 全部踩坑根因与恢复方案
+│   └── 07-downloads.md           # 全部官方下载地址、镜像与校验值清单
 ├── scripts/
 │   ├── verify_device.sh          # 一键核对设备当前状态
 │   ├── enable_monitor.sh         # 开启 monitor（con_mode=4）
@@ -111,12 +112,13 @@ docs/*.md        → 分阶段细节与排错
 ### 阶段 A — 准备与校验
 - 下载官方 OTA / NetHunter full 包 / crDroid 8.7，先算 SHA256 再动手。
 - 国内网络慢时用 `aria2c` + 代理 + HTTP Range 断点续传；**下载完成后先等待，不要在下载中刷机**。
+- **完整下载地址、镜像与校验值清单见 [`docs/07-downloads.md`](docs/07-downloads.md)**（本仓库不镜像大文件，只提供官方链接与校验值）。
 
-| 文件 | 大小 | 校验值 |
-|---|---|---|
-| `KB2005_11_C33_OTA.zip` | 4,107,507,362 B | SHA1 `23c8b5ca8cb69cdbb889cc8684ac3e7dae569017` |
-| `kali-nethunter-2026.1-oneplus8-oos-twelve-full.zip` | 2,500,512,082 B | SHA256 `6eab822903e0d63a879b9ec2e15cf5f3d36a75cefa50b5f17ebd8623a6c729c7` |
-| `crDroidAndroid-12.1-20220728-kebab-v8.7.zip` | 1,559,526,151 B | SHA256 `a3d77a70e0a8bc3e172fb6bb0f799e33c9d6c7dc36b6ca04de8d3999462bb541` |
+| 文件 | 大小 | 校验值 | 官方下载 |
+|---|---|---|---|
+| `KB2005_11_C33_OTA.zip` | 4,107,507,362 B | SHA1 `23c8b5ca8cb69cdbb889cc8684ac3e7dae569017` | [Google OTA](https://android.googleapis.com/packages/ota-api/package/23c8b5ca8cb69cdbb889cc8684ac3e7dae569017.zip) |
+| `kali-nethunter-2026.1-oneplus8-oos-twelve-full.zip` | 2,500,512,082 B | SHA256 `6eab822903e0d63a879b9ec2e15cf5f3d36a75cefa50b5f17ebd8623a6c729c7` | [kali.download](https://kali.download/nethunter-images/kali-2026.1/kali-nethunter-2026.1-oneplus8-oos-twelve-full.zip) |
+| `crDroidAndroid-12.1-20220728-kebab-v8.7.zip` | 1,559,526,151 B | SHA256 `a3d77a70e0a8bc3e172fb6bb0f799e33c9d6c7dc36b6ca04de8d3999462bb541` | [SourceForge](https://sourceforge.net/projects/crdroid/files/kebab/8.x/crDroidAndroid-12.1-20220728-kebab-v8.7.zip/download) |
 
 ### 阶段 B — 底层 OOS 11 + 解锁 BL
 1. 进 9008/EDL，用 **MSM Download Tool** 刷 `kebab_15_O.12_210201.ops`（O2 OOS 11）。
