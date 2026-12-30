@@ -86,14 +86,22 @@ docs/*.md        → 分阶段细节与排错
 │   ├── 04-magisk-nethunter.md    # Magisk 30.7 + NetHunter 内核 + chroot
 │   ├── 05-monitor-mode.md        # con_mode 原理与抓包实测
 │   └── 06-troubleshooting.md     # 全部踩坑根因与恢复方案
-└── scripts/
-    ├── verify_device.sh          # 一键核对设备当前状态
-    ├── enable_monitor.sh         # 开启 monitor（con_mode=4）
-    ├── disable_monitor.sh        # 恢复 managed（con_mode=0）
-    ├── monitor_test.sh           # airodump-ng 被动抓包实测
-    ├── patch_ops_config.py       # OPS config 解锁标志补丁（通用化）
-    ├── build_super_empty.py      # 构造空 super sparse 元数据（通用化）
-    └── build_nh_boot.py          # 离线合成本地 Magisk ramdisk + NetHunter 内核
+├── scripts/
+│   ├── verify_device.sh          # 一键核对设备当前状态
+│   ├── enable_monitor.sh         # 开启 monitor（con_mode=4）
+│   ├── disable_monitor.sh        # 恢复 managed（con_mode=0）
+│   ├── monitor_test.sh           # airodump-ng 被动抓包实测
+│   ├── patch_ops_config.py       # OPS config 解锁标志补丁（通用化）
+│   ├── build_super_empty.py      # 构造空 super sparse 元数据（通用化）
+│   └── build_nh_boot.py          # 离线合成本地 Magisk ramdisk + NetHunter 内核
+├── tools/                        # 实战辅助脚本存档（已脱敏，见 tools/README.md）
+│   ├── opscrypto.py              # B.Kerler OPS 加解密（MIT）
+│   ├── sahara_probe.py           # 9008/Sahara 串口探测
+│   ├── patch_ops_config_original.py / download_range_direct.py / range_resume.py ...
+└── assets/                       # 关键小文件样本与 9008 驱动（见 assets/README.md）
+    ├── config_patched.bin / ops_patch_backup.bin / super_empty_kebab.img
+    ├── captures/monitortest2-01.cap
+    └── qc-driver/                # Qualcomm 9008/ADB Windows 驱动
 ```
 
 ---
