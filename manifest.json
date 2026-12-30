@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "guide": {
+    "name": "oneplus8t-nethunter-agent-guide",
+    "repo": "WEIWULUNLUN/oneplus8t-nethunter-agent-guide",
+    "language": "zh-CN",
+    "license": "CC-BY-SA-4.0 (docs), MIT (scripts)",
+    "legal_scope": "仅自有或已获明确授权设备与无线环境；仅系统刷写、Root、监控模式与被动抓包验证"
+  },
+  "device": {
+    "model": "OnePlus 8T",
+    "codename": "kebab",
+    "platform": "kona",
+    "variants": ["KB2000", "KB2005"],
+    "partition_layout": "A/B + Virtual A/B + super dynamic partitions",
+    "wifi_chipset": "QCA6390 (cnss_pci / QCACLD3.0)"
+  },
+  "known_good_stack": {
+    "base_firmware": "OOS 11 KB2000_21_210201 (MSM OPS kebab_15_O.12_210201.ops)",
+    "rom": "crDroid 8.7 / Android 12",
+    "build_id": "SQ3A.220705.003.A1",
+    "slot": "_a",
+    "bootloader": "unlocked, get_unlock_ability=1",
+    "kernel": "4.19.226-NetHunter (flypatriot@kali)",
+    "magisk": "30.7",
+    "nethunter_module": "1.4.0",
+    "nethunter_app": "2026.1 (versionCode 2026030300)",
+    "chroot": "/data/local/nhsystem/kali-arm64 (Kali 2026.1 full)",
+    "busybox": "1.36.1-nethunter"
+  },
+  "verified_files": [
+    {
+      "name": "KB2005_11_C33_OTA.zip",
+      "bytes": 4107507362,
+      "sha1": "23c8b5ca8cb69cdbb889cc8684ac3e7dae569017"
+    },
+    {
+      "name": "kali-nethunter-2026.1-oneplus8-oos-twelve-full.zip",
+      "bytes": 2500512082,
+      "sha256": "6eab822903e0d63a879b9ec2e15cf5f3d36a75cefa50b5f17ebd8623a6c729c7"
+    },
+    {
+      "name": "crDroidAndroid-12.1-20220728-kebab-v8.7.zip",
+      "bytes": 1559526151,
+      "sha256": "a3d77a70e0a8bc3e172fb6bb0f799e33c9d6c7dc36b6ca04de8d3999462bb541"
+    }
+  ],
+  "critical_facts": [
+    "QCA6390 monitor mode is controlled by /sys/module/wlan/parameters/con_mode (4=on, 0=off), NOT by 'iw dev wlan0 set type monitor' (-95) or airmon-ng",
+    "crDroid 8.7 (A12) requires OOS 11 base firmware; OOS 12 C.33 base triggers 'system file corrupted' bootloop",
+    "Fastboot Critical Partitions blocks downgrading xbl/abl/tz/hyp/dsp/bluetooth; EDL/MSM OOS 11 is required",
+    "MSM flashing relocks bootloader and resets get_unlock_ability=0; patch OPS config partition and rehash XML sha256 + md5sum_pack.md5",
+    "Dynamic partitions system/system_ext/product/vendor/odm must be flashed in fastbootd (is-userspace: yes)",
+    "'Linux kali' in uname -a is the hostname, not the kernel; verify 4.19.226-NetHunter and con_mode",
+    "Never run AnyKernel3 flashing while Android is booted; it corrupts /apex and /system",
+    "Boot-testing official NetHunter kernel with 'fastboot boot' before flashing avoids false incompatibility conclusions"
+  ],
+  "hard_gates": [
+    "fastboot flashing unlock / unlock_critical",
+    "MSM / EDL 9008 flash",
+    "fastboot erase / -w / wipe-super / Factory data reset",
+    "overwriting mounted /system /apex /vendor while booted"
+  ],
+  "agent_entrypoints": {
+    "bootstrap": "curl -fsSL https://raw.githubusercontent.com/WEIWULUNLUN/oneplus8t-nethunter-agent-guide/main/bootstrap.sh | bash",
+    "install_skill": "bash ~/.local/share/op8t-nethunter-guide/bootstrap.sh --install-skill",
+    "verify_device": "bash scripts/verify_device.sh",
+    "enable_monitor": "bash scripts/enable_monitor.sh",
+    "monitor_test": "bash scripts/monitor_test.sh",
+    "disable_monitor": "bash scripts/disable_monitor.sh"
+  },
+  "assertions": {
+    "kernel_ok": "uname -r contains '4.19.226-NetHunter'",
+    "root_ok": "su -c id returns uid=0(root)",
+    "chroot_ok": "/data/local/nhsystem/kali-arm64/usr/sbin/airmon-ng exists",
+    "monitor_ok": "iw dev reports 'type monitor' and /sys/module/wlan/parameters/con_mode == 4",
+    "capture_ok": "airodump-ng produces a non-empty .cap with 802.11 frames"
+  }
+}
